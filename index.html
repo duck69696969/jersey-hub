@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jersey Hub</title><meta name="theme-color" content="#07090c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="toast" role="status" aria-live="polite"></div>
+<header><div class="brand">PROJECT <b>JERSEY HUB</b></div>
+<div class="hr"><div class="pill" id="status"><i></i><span>Connecting</span></div><button type="button" class="btn ghost sm" id="admB">ADMIN</button></div></header>
+<main>
+<section class="hero"><h1>Claim your number.</h1><p>Pick any free number from <span id="rng"></span>. First to register keeps it.</p></section>
+<section class="stats">
+<div class="card"><div class="big" id="sTotal">–</div><div class="lbl">Total numbers</div></div>
+<div class="card"><div class="big go" id="sFree">–</div><div class="lbl">Available</div></div>
+<div class="card"><div class="big" id="sTaken">–</div><div class="lbl">Registered</div></div></section>
+<section class="card" id="podium"><div class="row"><h2>Available numbers</h2>
+<label class="sw"><input type="checkbox" id="showC"><span>Show claimed</span></label></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="grid" id="grid"><p class="lbl">Loading live numbers…</p></div></section>
+<section class="card" id="formCard"><h2>Register your jersey</h2>
+<p class="lock" id="lockMsg" hidden></p>
+<form id="f" novalidate><fieldset id="fs">
+<label for="name">Full name</label><input id="name" autocomplete="name" maxlength="60" aria-describedby="eN">
+<p class="fm" id="eN"></p>
+<label for="jn">Name on jersey</label><input id="jn" maxlength="15" placeholder="e.g. SHARMA" autocomplete="off" aria-describedby="eJN">
+<p class="fm" id="eJN">Printed on the back. Max 15 characters.</p>
+<label for="cls">Class / division</label><input id="cls" maxlength="30" placeholder="e.g. CS B" aria-describedby="eC">
+<p class="fm" id="eC"></p>
+<label for="num">Jersey number</label>
+<div class="nrow"><input id="num" inputmode="numeric" maxlength="3" placeholder="Type or tap a number" autocomplete="off" aria-describedby="eJ"><button type="button" class="btn ghost sm" id="rand">Surprise me</button></div>
+<p class="fm" id="eJ"></p>
+<label for="size">T-shirt size</label>
+<div class="nrow"><select id="size" aria-describedby="eS"><option value="">Select size</option></select><button type="button" class="btn ghost sm" id="chartB">Size chart</button></div>
+<p class="fm" id="eS">Not sure? Open the size chart.</p>
+<div class="shirt" aria-live="polite"><div class="sn" id="pN">JERSEY NAME</div><div class="sc" id="pJ">–</div><div class="scl" id="pC">CLASS</div><div class="ssz" id="pS">SIZE –</div></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" id="btn">REGISTER JERSEY</button></fieldset></form></section>
+</main>
+
+<div class="overlay" id="conf" hidden role="dialog" aria-modal="true" aria-label="Confirm registration"><div class="dlg">
+<h2>Confirm registration</h2>
+<p class="warn">⚠ Once you submit, you cannot edit or change it.</p>
+<div class="sum"><span class="lbl">Jersey</span><b id="cNum"></b><span class="lbl">Name</span><b id="cN"></b><span class="lbl">Name on jersey</span><b id="cJ"></b><span class="lbl">Class</span><b id="cC"></b><span class="lbl">Size</span><b id="cS"></b></div>
+<div class="acts"><button type="button" class="btn ghost" id="cNo">Go back</button><button type="button" class="btn" id="cOk">Yes, submit</button></div></div></div>
+
+<div class="overlay" id="done" hidden><div><h1>REGISTRATION SUCCESSFUL!</h1><p class="lbl">Your jersey</p><div class="jn" id="dN"></div>
+<p><span class="lbl">Player</span><br><b id="dP"></b></p><p><span class="lbl">Name on jersey</span><br><b id="dJ"></b></p><p><span class="lbl">Class</span><br><b id="dC"></b></p><p><span class="lbl">Size</span><br><b id="dS"></b></p>
+<p class="lbl">This registration is final and cannot be edited.</p>
+<button class="btn ghost sm" id="close">Close</button></div></div>
+
+<div class="overlay" id="chartM" hidden role="dialog" aria-modal="true" aria-label="Size chart"><div class="cm">
+<button type="button" class="btn ghost sm" id="chartX">Close</button>
+<img src="size-chart.jpg" alt="CDP sport T-shirt size chart: body width and length in inches for each size. Measurements may vary by 5 percent."></div></div>
+
+<aside id="adm" hidden aria-label="CR admin panel">
+<div class="dh"><h2>CR ADMIN</h2><div class="hr"><button type="button" class="btn ghost sm" id="aOut" hidden>Lock</button><button type="button" class="btn ghost sm" id="aX">Close</button></div></div>
+<form id="lf"><label for="pw">CR password</label><input id="pw" type="password" autocomplete="current-password" required>
+<p class="err" id="lerr" role="alert"></p><button class="btn">UNLOCK</button></form>
+<div id="panel" hidden>
+<div class="astats"><div><b id="aT">–</b><span class="lbl">Total</span></div><div><b class="go" id="aF">–</b><span class="lbl">Free</span></div><div><b id="aO">–</b><span class="lbl">Registered</span></div></div>
+<div class="lbl">Shirts needed by size</div><div class="chips" id="tally"></div>
+<div class="row"><input id="q" type="search" placeholder="Search name, jersey, class, number" aria-label="Search"><button type="button" class="btn ghost sm" id="csv">Download CSV</button></div>
+<div class="tw"><table><thead><tr><th>No.</th><th>Name</th><th>Jersey name</th><th>Class</th><th>Size</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></aside>
+
+<script type="module" src="script.js"></script>
+<script type="module" src="admin.js"></script></body></html>
